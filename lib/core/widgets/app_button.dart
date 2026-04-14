@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_text_style.dart';
+import 'spacing_widget.dart';
 
-enum AppButtonType { primary, danger, dangerDark, outline, white }
+enum AppButtonType {
+  primary,
+  danger,
+  dangerDark,
+  outline,
+  white,
+  dangerOutline,
+}
 
 class AppButton extends StatelessWidget {
   final String text;
@@ -28,16 +38,12 @@ class AppButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 20),
-              const SizedBox(width: 8),
+              Icon(icon, size: 20.sp),
+              const HorizontalSpace(8),
             ],
             Text(
               text,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: _getTextColor(),
-              ),
+              style: AppTextStyles.titleLarge(color: _getTextColor()),
             ),
           ],
         ),
@@ -63,8 +69,11 @@ class AppButton extends StatelessWidget {
       case AppButtonType.white:
         backgroundColor = AppColors.card;
         break;
+      case AppButtonType.dangerOutline:
+        backgroundColor = Colors.transparent;
+        borderColor = AppColors.dangerLight;
+        break;
       case AppButtonType.primary:
-      default:
         backgroundColor = AppColors.primary;
         break;
     }
@@ -72,12 +81,15 @@ class AppButton extends StatelessWidget {
     return ElevatedButton.styleFrom(
       backgroundColor: backgroundColor,
       foregroundColor: _getTextColor(),
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: EdgeInsets.symmetric(vertical: 16.h),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: borderColor, width: 2),
+        borderRadius: BorderRadius.circular(12.r),
+        side: BorderSide(color: borderColor, width: 2.w),
       ),
-      elevation: type == AppButtonType.outline ? 0 : 2,
+      elevation:
+          (type == AppButtonType.outline || type == AppButtonType.dangerOutline)
+          ? 0
+          : 2,
     );
   }
 
@@ -85,7 +97,9 @@ class AppButton extends StatelessWidget {
     if (type == AppButtonType.outline) {
       return AppColors.textWhite;
     } else if (type == AppButtonType.white) {
-      return AppColors.danger; // White button text defaults to danger for Call 911
+      return AppColors.danger;
+    } else if (type == AppButtonType.dangerOutline) {
+      return AppColors.danger;
     }
     return AppColors.textWhite;
   }

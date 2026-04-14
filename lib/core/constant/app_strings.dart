@@ -1,5 +1,4 @@
 class AppStrings {
-
   static const String appName = "FireGuard";
   static const String loginTitle = "Advanced Monitoring System";
   static const String email = "Email Address";
@@ -30,7 +29,6 @@ class AppStrings {
   static const String viewLive = "View Live";
   static const String markSafe = "Mark Safe";
   static const String dismissFalseAlarm = "Dismiss False Alarm";
-
 
   static const String time = "Time";
   static const String warehouse = "Warehouse";

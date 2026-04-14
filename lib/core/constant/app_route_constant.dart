@@ -1,6 +1,5 @@
 class AppRouteConstants {
-
-  static  const String splash = "splash";
+  static const String splash = "splash";
 
   static const String login = "login";
 
@@ -13,4 +12,6 @@ class AppRouteConstants {
   static const String cameras = "cameras";
 
   static const String notification = "notification";
+
+  static const String settings = "settings";
 }
