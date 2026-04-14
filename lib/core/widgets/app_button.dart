@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-enum AppButtonType { primary, danger, outline }
+enum AppButtonType { primary, danger, dangerDark, outline, white }
 
 class AppButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
   final AppButtonType type;
+  final IconData? icon;
 
   const AppButton({
     super.key,
     required this.text,
     required this.onPressed,
     this.type = AppButtonType.primary,
+    this.icon,
   });
 
   @override
@@ -22,13 +24,22 @@ class AppButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: _getButtonStyle(),
-        child: Text(
-          text,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: _getTextColor(),
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 20),
+              const SizedBox(width: 8),
+            ],
+            Text(
+              text,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: _getTextColor(),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -40,11 +51,17 @@ class AppButton extends StatelessWidget {
 
     switch (type) {
       case AppButtonType.danger:
+        backgroundColor = AppColors.danger;
+        break;
+      case AppButtonType.dangerDark:
         backgroundColor = AppColors.dangerDark;
         break;
       case AppButtonType.outline:
         backgroundColor = Colors.transparent;
         borderColor = AppColors.textWhite;
+        break;
+      case AppButtonType.white:
+        backgroundColor = AppColors.card;
         break;
       case AppButtonType.primary:
       default:
@@ -67,6 +84,8 @@ class AppButton extends StatelessWidget {
   Color _getTextColor() {
     if (type == AppButtonType.outline) {
       return AppColors.textWhite;
+    } else if (type == AppButtonType.white) {
+      return AppColors.danger; // White button text defaults to danger for Call 911
     }
     return AppColors.textWhite;
   }

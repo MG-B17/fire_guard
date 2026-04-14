@@ -10,6 +10,7 @@ class AppColors {
   static const Color dangerDark = Color(0xFFD92D20);
 
   static const Color success = Color(0xFF16C784);
+  static const Color warning = Color(0xFFFFC107); // Added for alert screen
 
   static const Color background = Color(0xFFF5F7FA);
   static const Color card = Color(0xFFFFFFFF);
