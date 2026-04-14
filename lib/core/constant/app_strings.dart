@@ -40,4 +40,13 @@ class AppStrings {
   static const String confirmPassword = "Confirm Password";
   static const String alreadyHaveAccount = "Already have an account?";
   static const String signUp = "Sign Up";
+
+  static const String all = "ALL";
+  static const String active = "ACTIVE";
+  static const String resolved = "RESOLVED";
+  static const String falseAlarm = "FALSE ALARM";
+  static const String zone = "ZONE";
+
+  static const String cameras = "Cameras";
+  static const String live = "LIVE";
 }
